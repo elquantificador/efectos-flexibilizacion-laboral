@@ -1,27 +1,26 @@
-# R y temporales
+# RStudio y R
+.Rproj.user/
 .Rhistory
 .RData
-.Rproj.user/
+.Ruserdata
+Rplots.pdf
 
-# Datos y binarios pesados
-data/raw/
-data/processed/
-*.zip
-*.7z
-*.tar
-*.tar.gz
-*.rds
-*.sav
-*.dta
-*.xlsx
-*.xls
-*.csv
+# Datos: se regeneran con MASTER.R y se documentan en documentation/
+data/raw/*
+data/intermediate/*
+data/final/*
+!data/raw/README.md
+!data/intermediate/README.md
+!data/final/README.md
 
-# Salidas (images/ y tables/ se versionan; solo se ignoran los HTML interactivos)
-images/*.html
-report/*.pdf
-report/*.docx
-report/*.html
+# Versiones interactivas de los gráficos (HTML de dygraphs); el PNG se versiona
+outputs/graphs/*.html
 
-# Metadatos de fuentes del artículo
-!documentation/fuentes.csv
+# Renders del borrador archivado
+documentation/archive/report/*.html
+documentation/archive/report/*.pdf
+documentation/archive/report/*.docx
+
+# Intermedios del PDF del artículo. El PDF final, outputs/pdf/, se versiona.
+code/pdf/build/
+code/pdf/__pycache__/
