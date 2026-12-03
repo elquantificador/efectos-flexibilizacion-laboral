@@ -12,7 +12,7 @@ tags:
 - Gobierno
 - Mercado laboral
 description: José Luis Sola realiza un análisis empírico del impacto de la reforma laboral de 2016 en Ecuador, mostrando que la flexibilización redujo el crecimiento de salarios y costos laborales, sugiriendo una profundizacion de la precarización laboral.
-doc_id: QNT-9DD4-EBFC-1E88
+doc_id: QNT-6A41-5232-6EEB
 edition: Julio - Diciembre 2025
 bibliography: references.bib
 csl: citation-es.csl
@@ -28,9 +28,17 @@ De lo que no todos se acuerdan es que en 2016 el mercado laboral ya sufrió una 
 
 Voy a intentar contestar estas preguntas usando datos de empresas del 2011 al 2019 de la base de datos de la Superintendencia de Compañías (SUPERCIAS). Concretamente, voy a explorar si se evidencia algún cambio en los salarios y coste laboral total (salarios más seguridad social) cuando entró  en vigencia la reforma 2016. Según la Organización para la Cooperación y el Desarrollo Económico (OECD), “la protección del empleo se refiere tanto a las regulaciones relacionadas a la contratación y despidos” [@OECD.1999]. El mercado laboral es tradicionalmente juzgado por sus tasas de empleo y desempleo porque sus resultados son medibles a niveles macroeconómicos. Sin embargo, también se puede obtener evidencia importante a través de información financiera de empresas. Esto incluye la calidad de vida laboral (sueldos, seguridad social, beneficios sociales, indemnizaciones) y la inclusión en el mercado laboral (igualdad de ingresos, igualdad de género, inmigración, grupos desfavorecidos).
 
+*Figura 1: Crecimiento anual de los salarios de las empresas del panel, 2013-2019*
+
 ![](images/graf1-labor-market.png)
 
+*Fuente: Superintendencia de Compañías. Nota: Suma de las empresas del panel, en dólares de 2019. La línea punteada marca la reforma laboral de 2016.*
+
+*Figura 2: Crecimiento anual del coste laboral total de las empresas del panel, 2013-2019*
+
 ![](images/graf2-labor-market.png)
+
+*Fuente: Superintendencia de Compañías. Nota: Suma de las empresas del panel, en dólares de 2019. La línea punteada marca la reforma laboral de 2016.*
 
 Las figuras 1 y 2 muestran en el eje de las X los años de análisis desde el 2013 en adelante. Esto nos permite ver la evolución de los datos a través del tiempo. El eje de las Y muestra el crecimiento anual, en porcentaje, que han tenido los salarios y costes laborales totales de las empresas, respectivamente. Como podemos observar, el crecimiento de salarios y coste laboral era positivo antes de la reforma, cae a cerca de -5 % en 2016, el año en que se aplicó, y vuelve a ser positivo desde 2017. Esa caída coincide también con la recesión de 2016, así que las figuras por sí solas no permiten separar el efecto de la reforma del de la crisis.
 
@@ -142,4 +150,4 @@ Estos resultados son relevantes en el contexto político actual, donde se debate
 
 A futuro, sería importante ampliar esta investigación con variables que permitan un análisis más detallado sobre los efectos de la reforma laboral en la brecha de género, el nivel de cualificación de los empleados y las diferentes figuras contractuales. Esto podría ofrecer una visión más profunda sobre en qué medida la contratación por horas precariza las condiciones de vida de los trabajadores. Adicionalmente, se podría explorar la relación entre la flexibilización laboral y la evasión de impuestos a la seguridad social. Por último, utilizando datos de números de empleados por empresa, se podría determinar si la reforma realmente cumplió su objetivo de generar, o al menos, preservar el empleo.
 
-*En el siguiente enlace puedes tener acceso a los datos y código para reproducir el artículo dentro del repositorio de [GitHub](https://github.com/elquantificador/efectos-flexibilizacion-laboral). La Tabla 1 y las figuras se actualizaron en diciembre de 2026 tras corregir la construcción del panel de empresas; las conclusiones del artículo se mantienen.*
+*En el siguiente enlace puedes tener acceso a los datos y código para reproducir el artículo dentro del repositorio de [GitHub](https://github.com/elquantificador/efectos-flexibilizacion-laboral).*
