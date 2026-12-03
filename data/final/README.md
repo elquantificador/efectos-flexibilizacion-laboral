@@ -6,5 +6,6 @@ Bases listas para el análisis.
 
 ## Contenido
 
-`masterdata.rds`: panel empresa-año, escrito por
-`code/cleaning/01_clean_supercias_panel.R`. No se versiona.
+`panel_coste_laboral.rds`: panel empresa-año en dólares de 2019, con los
+filtros del artículo y las variables del modelo winsorizadas (sufijo `_w`).
+Lo escribe `code/cleaning/02_build_labor_cost_panel.R`. No se versiona.

@@ -13,7 +13,7 @@ data/final/*
 !data/intermediate/README.md
 !data/final/README.md
 
-# Versiones interactivas de los gráficos (HTML de dygraphs); el PNG se versiona
+# Versiones HTML de los gráficos del script anterior
 outputs/graphs/*.html
 
 # Renders del borrador archivado

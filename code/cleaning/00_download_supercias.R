@@ -1,50 +1,38 @@
 # ============================================================
 # Descargar los estados financieros de SUPERCIAS
-# Author: José Luis Solá
+# Author: José Luis Solá; código revisado por Daniel Sánchez Pazmiño
 # Purpose: Descargar y descomprimir los estados financieros de las empresas
 #   (2011 a 2019) del portal de mercado de valores de la Superintendencia
-#   de Compañías. Código del autor; en la adaptación a la plantilla solo
-#   cambiaron las rutas.
+#   de Compañías. Cada zip trae los archivos balances_AAAA_N.txt y
+#   catalogo_AAAA_N.txt de ese año.
 # Inputs:  https://mercadodevalores.supercias.gob.ec/reportes/zip/
-# Outputs: data/raw/estadosFinancieros_AAAA.zip y data/raw/balances_AAAA_N.txt
+# Outputs: data/raw/balances_AAAA_N.txt y data/raw/catalogo_AAAA_N.txt
 # ============================================================
+
+# 0. Setup ----
+
+library(purrr)
+library(stringr)
+
+anios <- 2011:2019
+url_base <- "https://mercadodevalores.supercias.gob.ec/reportes/zip"
 
 dir.create("data/raw", recursive = TRUE, showWarnings = FALSE)
 
+# Cada zip pesa decenas de megas; el plazo de 60 segundos de R lo corta
 
-##Data scrapping
-#Downloading link
-url2019<-"https://mercadodevalores.supercias.gob.ec/reportes/zip/estadosFinancieros_2019.zip"
-url2018<-"https://mercadodevalores.supercias.gob.ec/reportes/zip/estadosFinancieros_2018.zip"
-url2017<-"https://mercadodevalores.supercias.gob.ec/reportes/zip/estadosFinancieros_2017.zip"
-url2016<-"https://mercadodevalores.supercias.gob.ec/reportes/zip/estadosFinancieros_2016.zip"
-url2015<-"https://mercadodevalores.supercias.gob.ec/reportes/zip/estadosFinancieros_2015.zip"
-url2014<-"https://mercadodevalores.supercias.gob.ec/reportes/zip/estadosFinancieros_2014.zip"
-url2013<-"https://mercadodevalores.supercias.gob.ec/reportes/zip/estadosFinancieros_2013.zip"
-url2012<-"https://mercadodevalores.supercias.gob.ec/reportes/zip/estadosFinancieros_2012.zip"
-url2011<-"https://mercadodevalores.supercias.gob.ec/reportes/zip/estadosFinancieros_2011.zip"
-
-# Un plazo mayor evita que la descarga de cada zip se corte a los 60 segundos
 options(timeout = 600)
 
-#To store zip in folder
-download.file(url2019,"data/raw/estadosFinancieros_2019.zip", mode = "wb")
-download.file(url2018,"data/raw/estadosFinancieros_2018.zip", mode = "wb")
-download.file(url2017,"data/raw/estadosFinancieros_2017.zip", mode = "wb")
-download.file(url2016,"data/raw/estadosFinancieros_2016.zip", mode = "wb")
-download.file(url2015,"data/raw/estadosFinancieros_2015.zip", mode = "wb")
-download.file(url2014,"data/raw/estadosFinancieros_2014.zip", mode = "wb")
-download.file(url2013,"data/raw/estadosFinancieros_2013.zip", mode = "wb")
-download.file(url2012,"data/raw/estadosFinancieros_2012.zip", mode = "wb")
-download.file(url2011,"data/raw/estadosFinancieros_2011.zip", mode = "wb")
+# 1. Download ----
 
-#Decompress zip
-unzip("data/raw/estadosFinancieros_2019.zip", exdir = "data/raw")
-unzip("data/raw/estadosFinancieros_2018.zip", exdir = "data/raw")
-unzip("data/raw/estadosFinancieros_2017.zip", exdir = "data/raw")
-unzip("data/raw/estadosFinancieros_2016.zip", exdir = "data/raw")
-unzip("data/raw/estadosFinancieros_2015.zip", exdir = "data/raw")
-unzip("data/raw/estadosFinancieros_2014.zip", exdir = "data/raw")
-unzip("data/raw/estadosFinancieros_2013.zip", exdir = "data/raw")
-unzip("data/raw/estadosFinancieros_2012.zip", exdir = "data/raw")
-unzip("data/raw/estadosFinancieros_2011.zip", exdir = "data/raw")
+walk(anios, \(anio) {
+  zip_anio <- str_glue("data/raw/estadosFinancieros_{anio}.zip")
+
+  download.file(
+    str_glue("{url_base}/estadosFinancieros_{anio}.zip"),
+    zip_anio,
+    mode = "wb"
+  )
+  unzip(zip_anio, exdir = "data/raw")
+  file.remove(zip_anio)
+})

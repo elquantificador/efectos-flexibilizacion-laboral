@@ -1,162 +1,102 @@
 # ============================================================
 # Graficar el crecimiento de salarios y coste laboral
-# Author: José Luis Solá
-# Purpose: Agregar el panel por año, calcular el crecimiento de salarios,
-#   seguridad social y coste laboral total y exportar los gráficos
-#   dinámicos (dygraphs) en HTML y PNG. Código del autor; en la adaptación
-#   a la plantilla solo cambiaron las rutas y se quitó la instalación de
-#   PhantomJS, que ahora es un paso previo (ver documentation/ficha.md).
-# Inputs:  data/final/masterdata.rds
-# Outputs: outputs/graphs/graf1-labor-market.html y .png,
-#   outputs/graphs/graf2-labor-market.html y .png
+# Author: José Luis Solá; código revisado por Daniel Sánchez Pazmiño
+# Purpose: Sumar los salarios y el coste laboral (salarios más aportes) de
+#   las empresas del panel por año, en dólares de 2019, y graficar su
+#   crecimiento anual frente a la reforma laboral de 2016.
+# Inputs:  data/final/panel_coste_laboral.rds
+# Outputs: outputs/graphs/graf1-labor-market.png y .pdf,
+#   outputs/graphs/graf2-labor-market.png y .pdf
 # ============================================================
 
-# Paquetes que el script original ya tenía cargados en este punto, en el
-# mismo orden, para conservar qué función enmascara a cuál (plyr y dplyr).
+# 0. Setup ----
 
-library(tidyverse)
-library(outliers)
-library(reshape2)
-library(lubridate)
-library(plotly)
-library(plm)
-library(rvest)
-library(plyr)
-library(DescTools)
+library(dplyr)
+library(ggplot2)
+library(purrr)
+library(ragg)
+library(stringr)
+library(tibble)
 
-masterdata <- readRDS("data/final/masterdata.rds")
-masterdata <- pdata.frame(masterdata, index = c("RUC", "year"))
+anio_reforma <- 2016
+
+theme_project <- function(base_size = 14) {
+  theme_minimal(base_size = base_size) +
+    theme(
+      text = element_text(family = "serif"),
+      axis.line.x = element_line(colour = "black"),
+      plot.background = element_rect(fill = "white", colour = "white"),
+      panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+      panel.grid.major = element_line(linetype = "dashed"),
+      panel.grid.minor = element_blank(),
+      plot.caption = element_text(hjust = 0),
+      legend.position = "bottom"
+    )
+}
+
+graficos <- tribble(
+  ~variable, ~titulo, ~archivo,
+  "sueldos", "Crecimiento de los salarios", "graf1-labor-market",
+  "coste_laboral", "Crecimiento del coste laboral total", "graf2-labor-market"
+)
+
+nota <- str_wrap(
+  str_c(
+    "Fuente: Superintendencia de Compañías. Suma de las empresas del panel, ",
+    "en dólares de 2019. La línea punteada marca la reforma de 2016."
+  ),
+  width = 100
+)
 
 dir.create("outputs/graphs", recursive = TRUE, showWarnings = FALSE)
 
-#Graphics
- 
-#Para hacer gr?ficos, ejecutar c?digo hasta la linea 600 y luego "Graphics"
- library(dygraphs)
- library(dplyr)
- library(DescTools)
- #masterdata <-read.csv(file = 'masterdata1.csv') #original data
+# 1. Read inputs ----
 
- # graph <- masterdata %>%
- # select(year,cargassociales,sueldossalariosyasimila,gastosdepersonal)%>%#,cargassocialesact,sueldossalariosyasimilaact,gastosdepersonalact
- #   group_by(year)%>%
- #  summarise_each(list(sum))%>%
- # mutate(lnSSCgr=log(cargassociales/dplyr::lag (cargassociales,1)),
- #        lnWAGEgr= log(sueldossalariosyasimila / dplyr::lag(sueldossalariosyasimila,1)),
- #        lnWAGCgr= log(gastosdepersonal / dplyr::lag(gastosdepersonal,1)),
- #        wlnSSCgr = DescTools::Winsorize(lnSSCgr,val = quantile(lnSSCgr,probs = c(0.05, 0.95),na.rm = T)),
- #         wlnWAGEgr = DescTools::Winsorize(lnWAGEgr,val = quantile(lnWAGEgr,probs = c(0.05, 0.95),na.rm = T)),
- #        wlnWAGCgr = DescTools::Winsorize(lnWAGCgr,val = quantile(lnWAGCgr,probs = c(0.05, 0.95),na.rm = T))
-          #)
-  graph <- masterdata %>%
-    as.data.frame() %>%
-    select(year, cargassociales, sueldossalariosyasimila, gastosdepersonal) %>%
-    mutate(year = as.numeric(as.character(year))) %>%
-    group_by(year) %>%
-    dplyr::summarise(
-      dplyr::across(everything(), sum),
-      .groups = "drop"
-    ) %>%
-    arrange(year) %>%
-    mutate(
-      lnSSCgr = log(cargassociales / dplyr::lag(cargassociales)),  # <- fuerza el lag correcto
-      lnWAGEgr = log(sueldossalariosyasimila / dplyr::lag(sueldossalariosyasimila)),
-      lnWAGCgr = log(gastosdepersonal / dplyr::lag(gastosdepersonal)),
-      wlnSSCgr = Winsorize(lnSSCgr, val = quantile(lnSSCgr, probs = c(0.05, 0.95), na.rm = TRUE)),
-      wlnWAGEgr = Winsorize(lnWAGEgr, val = quantile(lnWAGEgr, probs = c(0.05, 0.95), na.rm = TRUE)),
-      wlnWAGCgr = Winsorize(lnWAGCgr, val = quantile(lnWAGCgr, probs = c(0.05, 0.95), na.rm = TRUE))
-    )
+panel <- readRDS("data/final/panel_coste_laboral.rds")
 
-  #WAGE 
- graphwage <- graph%>%
-   filter(year != 2019) %>%
-   select(lnWAGEgr)  
- 
- tsdatos1 <- ts(graphwage,start = c(2011,1),frequency = 1)
- 
- dygraph(tsdatos1)
+# 2. Calculate yearly growth ----
 
- #veamos las anotaciones y regiones de sombreado
- 
- graficodinamico1 <- dygraph(tsdatos1,main="% CRECIMIENTO DE SALARIOS",
-                            xlab ="Periodo",
-                            ylab = "Crecimiento") %>%
-   dyOptions(fillGraph = T,fillAlpha = 0.04,
-             drawPoints = T,pointSize = 3,
-             pointShape = "star",gridLineColor = "blue")%>%
-   dyHighlight(highlightCircleSize = 8,
-               highlightSeriesBackgroundAlpha = 1,hideOnMouseOut = F,
-               highlightSeriesOpts = list(strokeWidth = 3))%>%
-   dyRangeSelector()%>%
-   dyAnnotation("2016-03-28",text = "IE",tooltip = "Reforma laboral")%>%
-   dyShading(from = "2011-01-01", to = "2016-03-27",color = "#E0FFFF")%>%
-   dyShading(from = "2016-04-28", to = "2019-12-31",color = "#e7e1ef")%>%
-   dyEvent("2016-03-28","inicio recesivo",labelLoc = "top")
- 
- graficodinamico1
+# Crecimiento del total de las empresas del panel de cada año, como
+# diferencia de logaritmos. El panel cambia de empresas de un año a otro,
+# así que la serie mezcla crecimiento y composición.
 
- #SSC
- graphssc <- graph%>%
-   select(lnSSCgr)  
- 
- tsdatos2 <- ts(graphssc,start = c(2011,1),frequency = 1)
- 
- dygraph(tsdatos2)
- 
- #veamos las anotaciones y regiones de sombreado
- 
- graficodinamico2 <- dygraph(tsdatos2,main="% Crecimiento de seguridad social",
-                             xlab ="Periodo",
-                             ylab = "Crecimiento") %>%
-   dyOptions(fillGraph = T,fillAlpha = 0.04,
-             drawPoints = T,pointSize = 3,
-             pointShape = "star",gridLineColor = "blue")%>%
-   dyHighlight(highlightCircleSize = 8,
-               highlightSeriesBackgroundAlpha = 1,hideOnMouseOut = F,
-               highlightSeriesOpts = list(strokeWidth = 3))%>%
-   dyRangeSelector()%>%
-   dyAnnotation("2016-03-28",text = "IE",tooltip = "Reforma laboral")%>%
-   dyShading(from = "2011-01-01", to = "2016-03-27",color = "#E0FFFF")%>%
-   dyShading(from = "2016-04-28", to = "2019-12-31",color = "#e7e1ef")%>%
-   dyEvent("2016-03-28","inicio recesivo",labelLoc = "top")
- 
- graficodinamico2
- 
- #WAGC (total labor costs)
- graphwagc <- graph%>%
-   filter(year != 2019) %>%
-   select(lnWAGCgr)  
- 
- tsdatos3 <- ts(graphwagc,start = c(2011,1),frequency = 1)
- 
- dygraph(tsdatos3)
- 
- #veamos las anotaciones y regiones de sombreado
- 
- graficodinamico3 <- dygraph(tsdatos3,main="% CRECIMIENTO DE COSTE LABORAL TOTAL",
-                             xlab ="Periodo",
-                             ylab = "Crecimiento") %>%
-   dyOptions(fillGraph = T,fillAlpha = 0.04,
-             drawPoints = T,pointSize = 3,
-             pointShape = "star",gridLineColor = "blue")%>%
-   dyHighlight(highlightCircleSize = 8,
-               highlightSeriesBackgroundAlpha = 1,hideOnMouseOut = F,
-               highlightSeriesOpts = list(strokeWidth = 3))%>%
-   dyRangeSelector()%>%
-   dyAnnotation("2016-03-28",text = "IE",tooltip = "Reforma laboral")%>%
-   dyShading(from = "2011-01-01", to = "2016-03-27",color = "#E0FFFF")%>%
-   dyShading(from = "2016-04-28", to = "2019-12-31",color = "#e7e1ef")%>%
-   dyEvent("2016-03-28","inicio recesivo",labelLoc = "top")
+crecimiento <- panel |>
+  summarise(across(c(sueldos, coste_laboral), sum), .by = anio) |>
+  arrange(anio) |>
+  mutate(across(c(sueldos, coste_laboral), \(x) log(x / lag(x)) * 100)) |>
+  filter(!is.na(sueldos))
 
- graficodinamico3
+# 3. Write outputs ----
 
- #Print graphics
- library(webshot)
- library(htmlwidgets)
- library(dygraphs)
- 
- saveWidget(graficodinamico1,file ="outputs/graphs/graf1-labor-market.html", selfcontained = TRUE, libdir = NULL)
- webshot(url = "outputs/graphs/graf1-labor-market.html",file="outputs/graphs/graf1-labor-market.png") 
- 
- saveWidget(graficodinamico3,file ="outputs/graphs/graf2-labor-market.html", selfcontained = TRUE, libdir = NULL)
- webshot(url = "outputs/graphs/graf2-labor-market.html",file="outputs/graphs/graf2-labor-market.png") 
+pwalk(graficos, \(variable, titulo, archivo) {
+  grafico <- ggplot(crecimiento, aes(x = anio, y = .data[[variable]])) +
+    geom_hline(yintercept = 0, colour = "grey40") +
+    geom_vline(xintercept = anio_reforma, linetype = "dashed") +
+    geom_line(colour = "#0D3692", linewidth = 1) +
+    geom_point(colour = "#0D3692", size = 2.5) +
+    scale_x_continuous(breaks = crecimiento$anio) +
+    labs(
+      title = titulo,
+      x = "Año",
+      y = "Crecimiento anual (%)",
+      caption = nota
+    ) +
+    theme_project(base_size = 12)
+
+  ggsave(
+    str_c("outputs/graphs/", archivo, ".png"),
+    grafico,
+    width = 20,
+    height = 12,
+    units = "cm",
+    dpi = 300,
+    device = agg_png
+  )
+  ggsave(
+    str_c("outputs/graphs/", archivo, ".pdf"),
+    grafico,
+    width = 20,
+    height = 12,
+    units = "cm"
+  )
+})
