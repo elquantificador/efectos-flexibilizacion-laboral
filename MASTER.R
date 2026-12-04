@@ -20,7 +20,8 @@ pipeline_scripts <- c(
   "code/cleaning/01_clean_supercias_balances.R",
   "code/cleaning/02_build_labor_cost_panel.R",
   "code/analysis/01_estimate_labor_cost_models.R",
-  "code/analysis/02_plot_labor_cost_growth.R"
+  "code/analysis/02_plot_labor_cost_growth.R",
+  "code/analysis/03_export_observable_json.R"
 )
 
 # 1. Run the pipeline ----

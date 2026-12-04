@@ -1,0 +1,71 @@
+{
+  "id": "flexibilizacion-2025-grafico1",
+  "kind": "line",
+  "config": {
+    "x": "anio",
+    "y": "crecimiento",
+    "series": "serie",
+    "x_format": "year",
+    "x_label": "Año",
+    "y_label": "Crecimiento anual de los salarios (%)",
+    "y_domain": [-8, 12],
+    "y_ticks": [-8, -4, 0, 4, 8, 12],
+    "value_format": "percent_points",
+    "zero_rule": true,
+    "point_label": "etiqueta",
+    "point_label_color": "#006b8f",
+    "highlight_x": 2016,
+    "highlight_color": "#d54d54",
+    "reference_x": 2016,
+    "reference_color": "#d54d54",
+    "reference_label": "Reforma laboral\nde 2016",
+    "palette": {
+      "Salarios": "#006b8f"
+    }
+  },
+  "source_script": "code/analysis/03_export_observable_json.R",
+  "data": [
+    {
+      "anio": 2013,
+      "serie": "Salarios",
+      "crecimiento": 8.917,
+      "etiqueta": "8,9 %"
+    },
+    {
+      "anio": 2014,
+      "serie": "Salarios",
+      "crecimiento": 2.984,
+      "etiqueta": "3,0 %"
+    },
+    {
+      "anio": 2015,
+      "serie": "Salarios",
+      "crecimiento": 4.533,
+      "etiqueta": "4,5 %"
+    },
+    {
+      "anio": 2016,
+      "serie": "Salarios",
+      "crecimiento": -5.415,
+      "etiqueta": "−5,4 %"
+    },
+    {
+      "anio": 2017,
+      "serie": "Salarios",
+      "crecimiento": 0.465,
+      "etiqueta": "0,5 %"
+    },
+    {
+      "anio": 2018,
+      "serie": "Salarios",
+      "crecimiento": 7.274,
+      "etiqueta": "7,3 %"
+    },
+    {
+      "anio": 2019,
+      "serie": "Salarios",
+      "crecimiento": 4.136,
+      "etiqueta": "4,1 %"
+    }
+  ]
+}

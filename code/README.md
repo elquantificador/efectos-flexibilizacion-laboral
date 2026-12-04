@@ -19,6 +19,8 @@ lo corre `MASTER.R`.
 - `analysis/01_estimate_labor_cost_models.R`: los cuatro modelos de panel,
   la prueba de Hausman y la Tabla 1 en `outputs/tables/`.
 - `analysis/02_plot_labor_cost_growth.R`: los dos gráficos del artículo.
+- `analysis/03_export_observable_json.R`: los datos de los dos gráficos
+  interactivos del sitio en `outputs/observable/`.
 - `setup/style_project.R`: aplica `styler` y corre `lintr` (fuera del
   pipeline).
 
