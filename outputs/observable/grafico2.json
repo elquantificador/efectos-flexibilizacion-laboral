@@ -1,0 +1,71 @@
+{
+  "id": "flexibilizacion-2025-grafico2",
+  "kind": "line",
+  "config": {
+    "x": "anio",
+    "y": "crecimiento",
+    "series": "serie",
+    "x_format": "year",
+    "x_label": "Año",
+    "y_label": "Crecimiento anual del coste laboral (%)",
+    "y_domain": [-8, 12],
+    "y_ticks": [-8, -4, 0, 4, 8, 12],
+    "value_format": "percent_points",
+    "zero_rule": true,
+    "point_label": "etiqueta",
+    "point_label_color": "#006b8f",
+    "highlight_x": 2016,
+    "highlight_color": "#d54d54",
+    "reference_x": 2016,
+    "reference_color": "#d54d54",
+    "reference_label": "Reforma laboral\nde 2016",
+    "palette": {
+      "Coste laboral": "#006b8f"
+    }
+  },
+  "source_script": "code/analysis/03_export_observable_json.R",
+  "data": [
+    {
+      "anio": 2013,
+      "serie": "Coste laboral",
+      "crecimiento": 9.325,
+      "etiqueta": "9,3 %"
+    },
+    {
+      "anio": 2014,
+      "serie": "Coste laboral",
+      "crecimiento": 7.989,
+      "etiqueta": "8,0 %"
+    },
+    {
+      "anio": 2015,
+      "serie": "Coste laboral",
+      "crecimiento": 4.463,
+      "etiqueta": "4,5 %"
+    },
+    {
+      "anio": 2016,
+      "serie": "Coste laboral",
+      "crecimiento": -5.004,
+      "etiqueta": "−5,0 %"
+    },
+    {
+      "anio": 2017,
+      "serie": "Coste laboral",
+      "crecimiento": 0.52,
+      "etiqueta": "0,5 %"
+    },
+    {
+      "anio": 2018,
+      "serie": "Coste laboral",
+      "crecimiento": 6.901,
+      "etiqueta": "6,9 %"
+    },
+    {
+      "anio": 2019,
+      "serie": "Coste laboral",
+      "crecimiento": 4.072,
+      "etiqueta": "4,1 %"
+    }
+  ]
+}
