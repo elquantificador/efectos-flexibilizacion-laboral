@@ -12,7 +12,7 @@ tags:
 - Gobierno
 - Mercado laboral
 description: José Luis Sola realiza un análisis empírico del impacto de la reforma laboral de 2016 en Ecuador, mostrando que la flexibilización redujo el crecimiento de salarios y costos laborales, sugiriendo una profundizacion de la precarización laboral.
-doc_id: QNT-6A41-5232-6EEB
+doc_id: QNT-13C6-37A0-4595
 edition: Julio - Diciembre 2025
 bibliography: references.bib
 csl: citation-es.csl
